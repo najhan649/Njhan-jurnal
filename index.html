@@ -341,6 +341,15 @@
                 </span>
                 <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight">Your Accounts</h1>
                 <p class="text-xs sm:text-sm text-gray-400">Pilih akun trading aktif atau buat akun baru.</p>
+                <div class="flex items-center justify-center gap-2 pt-1">
+                    <button onclick="exportJournalBackup()" class="px-3 py-1.5 bg-[#020407] hover:bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 text-[11px] font-bold rounded-xl transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-file-export"></i> Export JSON
+                    </button>
+                    <button onclick="document.getElementById('importBackupInput').click()" class="px-3 py-1.5 bg-[#020407] hover:bg-cyan-500/15 text-cyan-400 border border-cyan-500/25 text-[11px] font-bold rounded-xl transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-file-import"></i> Import JSON
+                    </button>
+                    <input type="file" id="importBackupInput" accept="application/json" class="hidden" onchange="importJournalBackup(event)">
+                </div>
             </div>
 
             <div class="glass-card rounded-2xl p-5 shadow-2xl">
@@ -825,7 +834,6 @@
             <!-- TAB 3: ANALYTICS -->
             <div id="tabContentAnalytics" class="hidden space-y-6">
 
-                <!-- 1. BAGIAN ATAS (HEADER & SUMMARY CARDS) -->
                 <div class="glass-card p-4 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
                     <h3 class="text-sm font-bold text-white flex items-center gap-2">
                         <i class="fa-solid fa-chart-line text-emerald-400"></i> Performance Analytics
@@ -857,7 +865,6 @@
                     </div>
                 </div>
 
-                <!-- 2. EQUITY CURVE -->
                 <div class="glass-card p-5 sm:p-7 rounded-3xl shadow-2xl space-y-4 border border-emerald-500/30">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
@@ -873,7 +880,6 @@
                     </div>
                 </div>
 
-                <!-- 3. OUTCOME BREAKDOWN -->
                 <div class="glass-card p-4 sm:p-6 rounded-2xl shadow-xl space-y-6">
                     <div class="border-b border-emerald-500/10 pb-3 text-center">
                         <h3 class="text-base font-black text-white tracking-tight uppercase">Outcome Breakdown</h3>
@@ -926,7 +932,6 @@
                     </div>
                 </div>
 
-                <!-- 4. PER-PAIR PERFORMANCE COMPARISON -->
                 <div class="glass-card p-4 sm:p-6 rounded-2xl shadow-xl space-y-6">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-emerald-500/10 gap-2">
                         <div>
@@ -980,7 +985,6 @@
                     </div>
                 </div>
 
-                <!-- 5. HOURLY ENTRY & MARKET SESSIONS -->
                 <div class="glass-card p-4 sm:p-6 rounded-2xl shadow-xl space-y-6">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-emerald-500/10 gap-2">
                         <div>
@@ -1002,7 +1006,6 @@
                     </div>
                 </div>
 
-                <!-- 6. PNL BY WEEKDAY -->
                 <div class="glass-card p-5 rounded-2xl shadow-xl space-y-3">
                     <div class="flex justify-between items-center pb-2 border-b border-emerald-500/10">
                         <div>
@@ -1015,7 +1018,6 @@
                     </div>
                 </div>
 
-                <!-- 7. PNL BY ORDER TYPE / POSITION -->
                 <div class="glass-card p-5 rounded-2xl shadow-xl space-y-3">
                     <div class="flex justify-between items-center pb-2 border-b border-emerald-500/10">
                         <div>
@@ -1033,17 +1035,14 @@
             <!-- TAB 4: RECAP -->
             <div id="tabContentRecap" class="hidden space-y-6 pb-8">
 
-                <!-- Top Control Bar (Period, Navigation, Unit R/$, Theme Dark/Light) -->
                 <div class="glass-card p-3 sm:p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3 max-w-3xl mx-auto">
                     
-                    <!-- Period Switcher: Week / Month / Year -->
                     <div class="flex items-center bg-[#020407] p-1 rounded-xl border border-emerald-500/20 text-xs font-bold">
                         <button onclick="setRecapPeriod('week')" id="recapPeriodWeek" class="px-3.5 py-1.5 rounded-lg text-gray-400 hover:text-white transition">Week</button>
                         <button onclick="setRecapPeriod('month')" id="recapPeriodMonth" class="px-3.5 py-1.5 rounded-lg bg-white text-black font-extrabold shadow transition">Month</button>
                         <button onclick="setRecapPeriod('year')" id="recapPeriodYear" class="px-3.5 py-1.5 rounded-lg text-gray-400 hover:text-white transition">Year</button>
                     </div>
 
-                    <!-- Period Navigator: < November 2026 > -->
                     <div class="flex items-center gap-2 text-xs font-bold text-white">
                         <button onclick="navigateRecapPeriod(-1)" class="w-7 h-7 rounded-lg bg-[#020407] hover:bg-emerald-500/20 border border-emerald-500/20 flex items-center justify-center text-gray-300 transition">
                             <i class="fa-solid fa-chevron-left text-[10px]"></i>
@@ -1054,15 +1053,12 @@
                         </button>
                     </div>
 
-                    <!-- Unit (R / $) & Theme (Dark / Light) -->
                     <div class="flex items-center gap-2">
-                        <!-- Unit Toggle -->
                         <div class="flex items-center bg-[#020407] p-1 rounded-full border border-emerald-500/20 text-xs font-bold">
                             <button onclick="setRecapUnit('R')" id="recapUnitR" class="w-7 h-7 rounded-full bg-white text-black font-black flex items-center justify-center shadow transition">R</button>
                             <button onclick="setRecapUnit('$')" id="recapUnitDollar" class="w-7 h-7 rounded-full text-gray-400 hover:text-white flex items-center justify-center transition">$</button>
                         </div>
 
-                        <!-- Theme Toggle -->
                         <div class="flex items-center bg-[#020407] p-1 rounded-xl border border-emerald-500/20 text-xs font-bold">
                             <button onclick="setRecapTheme('dark')" id="recapThemeDark" class="px-3.5 py-1.5 rounded-lg bg-white text-black font-extrabold shadow transition">Dark</button>
                             <button onclick="setRecapTheme('light')" id="recapThemeLight" class="px-3.5 py-1.5 rounded-lg text-gray-400 hover:text-white transition">Light</button>
@@ -1070,27 +1066,22 @@
                     </div>
                 </div>
 
-                <!-- Story Card Container (9:16 Aspect Ratio) -->
                 <div class="flex flex-col items-center justify-center space-y-5">
                     <div id="recapStoryCard" class="recap-story-dark w-full max-w-[350px] sm:max-w-[370px] rounded-[28px] p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden transition-all duration-300" style="min-height: 615px;">
                         
-                        <!-- Subtle Top Glow Effect -->
                         <div id="recapTopGlow" class="absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-44 bg-emerald-500/20 blur-3xl rounded-full pointer-events-none"></div>
 
-                        <!-- TOP SECTION: Brand Logo (NAJHAN) & Period Label -->
                         <div class="relative z-10">
                             <div class="flex items-center justify-between">
                                 <span id="recapBrandName" class="font-black text-sm sm:text-base tracking-[0.26em] uppercase">NAJHAN</span>
                                 <span id="recapCardDateRange" class="text-[10px] sm:text-[11px] font-medium opacity-55">November 2026</span>
                             </div>
 
-                            <!-- Report Title & Big Hero Metric -->
                             <div class="mt-7">
                                 <div id="recapReportTypeTitle" class="text-[10px] font-bold tracking-[0.22em] uppercase opacity-50">MONTHLY REPORT</div>
                                 <div id="recapHeroValue" class="text-4xl sm:text-[44px] font-black tracking-tight mt-1 leading-none font-sans tabular-nums">+0.00R</div>
                             </div>
 
-                            <!-- 3 Mini Metric Boxes -->
                             <div class="grid grid-cols-3 gap-2.5 mt-6">
                                 <div id="recapBox1" class="recap-subcard-dark rounded-xl py-3 px-2 text-center">
                                     <div id="recapStat1Val" class="text-xs sm:text-sm font-extrabold tabular-nums">0 / 0</div>
@@ -1107,20 +1098,16 @@
                             </div>
                         </div>
 
-                        <!-- MIDDLE SECTION: Horizontal Breakdown Bars -->
                         <div class="relative z-10 my-5">
                             <div id="recapBreakdownTitle" class="text-[10px] font-semibold opacity-55 mb-2.5">Weekly result</div>
                             <div id="recapBarsList" class="space-y-2.5">
-                                <!-- Generated dynamically via JS -->
                             </div>
                         </div>
 
-                        <!-- BOTTOM SECTION: Trajectory Line & Footer Meta -->
                         <div class="relative z-10 pt-2">
                             <div class="text-[10px] font-semibold opacity-55 mb-1.5">Trajectory</div>
                             <div class="w-full h-14 relative">
                                 <svg id="recapTrajectorySvg" viewBox="0 0 280 56" class="w-full h-full overflow-visible">
-                                    <!-- Generated dynamically via JS -->
                                 </svg>
                             </div>
 
@@ -1132,7 +1119,6 @@
 
                     </div>
 
-                    <!-- Download Story Button -->
                     <div class="text-center space-y-2">
                         <button onclick="downloadRecapStory()" id="downloadRecapBtn" class="px-6 py-2.5 bg-[#10B981] hover:bg-[#059669] text-black font-extrabold text-xs rounded-xl shadow-lg shadow-emerald-950/40 transition flex items-center gap-2 mx-auto transform hover:scale-[1.02]">
                             <span>Download Story (9:16)</span>
@@ -1197,6 +1183,7 @@
         let currentUser = null;
         let accountsUnsub = null;
         let tradesUnsub = null;
+        let permissionNoticeShown = false;
 
         window.appData = {
             accounts: [],
@@ -1204,8 +1191,17 @@
             selectedAccountId: null
         };
 
+        function formatFirestoreError(err) {
+            if (!err) return "Terjadi kesalahan yang tidak diketahui.";
+            if (err.code === 'permission-denied') {
+                return "Akses Firestore ditolak (permission-denied). Pastikan Firestore Rules di Firebase Console sudah di-publish untuk user yang login.";
+            }
+            return err.message || String(err);
+        }
+
         onAuthStateChanged(auth, (user) => {
             currentUser = user;
+            permissionNoticeShown = false;
             if (user) {
                 document.getElementById('authBtnHeader').classList.add('hidden');
                 document.getElementById('logoutBtnHeader').classList.remove('hidden');
@@ -1215,6 +1211,11 @@
                 closeAuthFormModal();
                 setupFirestoreListeners(user.uid);
             } else {
+                if (accountsUnsub) accountsUnsub();
+                if (tradesUnsub) tradesUnsub();
+                window.appData.accounts = [];
+                window.appData.trades = [];
+                window.appData.selectedAccountId = null;
                 document.getElementById('authBtnHeader').classList.remove('hidden');
                 document.getElementById('logoutBtnHeader').classList.add('hidden');
                 document.getElementById('cloudStatusBadge').classList.add('hidden');
@@ -1249,6 +1250,10 @@
                 window.refreshActiveAccountData();
             }, (error) => {
                 console.error("Accounts listener error:", error);
+                if (!permissionNoticeShown && window.showNotice) {
+                    permissionNoticeShown = true;
+                    window.showNotice(formatFirestoreError(error));
+                }
             });
 
             tradesUnsub = onSnapshot(tradesCol, (snapshot) => {
@@ -1262,15 +1267,27 @@
                 window.refreshActiveAccountData();
             }, (error) => {
                 console.error("Trades listener error:", error);
+                if (!permissionNoticeShown && window.showNotice) {
+                    permissionNoticeShown = true;
+                    window.showNotice(formatFirestoreError(error));
+                }
             });
         }
 
         async function seedDefaultAccounts(userId) {
-            const acc1Ref = doc(db, 'artifacts', appId, 'users', userId, 'accounts', 'acc_1');
-            const acc2Ref = doc(db, 'artifacts', appId, 'users', userId, 'accounts', 'acc_2');
+            try {
+                const acc1Ref = doc(db, 'artifacts', appId, 'users', userId, 'accounts', 'acc_1');
+                const acc2Ref = doc(db, 'artifacts', appId, 'users', userId, 'accounts', 'acc_2');
 
-            await setDoc(acc1Ref, { name: 'Main Account', type: 'PERSONAL', currency: 'USD', startingBalance: 1000, created: Date.now() });
-            await setDoc(acc2Ref, { name: 'Funded Challenge', type: 'FUNDED', currency: 'USD', startingBalance: 50000, created: Date.now() - 1000 });
+                await setDoc(acc1Ref, { name: 'Main Account', type: 'PERSONAL', currency: 'USD', startingBalance: 1000, created: Date.now() });
+                await setDoc(acc2Ref, { name: 'Funded Challenge', type: 'FUNDED', currency: 'USD', startingBalance: 50000, created: Date.now() - 1000 });
+            } catch (err) {
+                console.error("Seed error:", err);
+                if (!permissionNoticeShown && window.showNotice) {
+                    permissionNoticeShown = true;
+                    window.showNotice(formatFirestoreError(err));
+                }
+            }
         }
 
         window.handleAuthSubmit = async () => {
@@ -1303,27 +1320,113 @@
         };
 
         window.saveAccountToCloud = async (accountObj) => {
-            if (!currentUser) return;
-            const accRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'accounts', accountObj.id);
-            await setDoc(accRef, accountObj);
+            if (!currentUser) {
+                window.showNotice("Sesi login tidak ditemukan. Silakan login ulang.");
+                return false;
+            }
+            try {
+                const accRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'accounts', accountObj.id);
+                await setDoc(accRef, accountObj);
+                return true;
+            } catch (err) {
+                console.error("Save account error:", err);
+                window.showNotice(formatFirestoreError(err));
+                return false;
+            }
         };
 
         window.deleteAccountFromCloud = async (accId) => {
-            if (!currentUser) return;
-            const accRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'accounts', accId);
-            await deleteDoc(accRef);
+            if (!currentUser) return false;
+            try {
+                const accRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'accounts', accId);
+                await deleteDoc(accRef);
+                return true;
+            } catch (err) {
+                console.error("Delete account error:", err);
+                window.showNotice(formatFirestoreError(err));
+                return false;
+            }
         };
 
         window.saveTradeToCloud = async (tradeObj) => {
-            if (!currentUser) return;
-            const tradeRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'trades', tradeObj.id);
-            await setDoc(tradeRef, tradeObj);
+            if (!currentUser) {
+                window.showNotice("Sesi login tidak ditemukan.");
+                return false;
+            }
+            try {
+                const tradeRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'trades', tradeObj.id);
+                await setDoc(tradeRef, tradeObj);
+                return true;
+            } catch (err) {
+                console.error("Save trade error:", err);
+                window.showNotice(formatFirestoreError(err));
+                return false;
+            }
         };
 
         window.deleteTradeFromCloud = async (tradeId) => {
-            if (!currentUser) return;
-            const tradeRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'trades', tradeId);
-            await deleteDoc(tradeRef);
+            if (!currentUser) return false;
+            try {
+                const tradeRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'trades', tradeId);
+                await deleteDoc(tradeRef);
+                return true;
+            } catch (err) {
+                console.error("Delete trade error:", err);
+                window.showNotice(formatFirestoreError(err));
+                return false;
+            }
+        };
+
+        window.exportJournalBackup = () => {
+            const payload = {
+                app: 'NAJHAN Institutional Trading Terminal v2.0',
+                exportedAt: new Date().toISOString(),
+                accounts: window.appData.accounts || [],
+                trades: window.appData.trades || []
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `NAJHAN-Journal-Backup-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        };
+
+        window.importJournalBackup = async (event) => {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            try {
+                const text = await file.text();
+                const parsed = JSON.parse(text);
+                const accounts = Array.isArray(parsed.accounts) ? parsed.accounts : [];
+                const trades = Array.isArray(parsed.trades) ? parsed.trades : [];
+
+                if (accounts.length === 0 && trades.length === 0) {
+                    window.showNotice("File backup tidak berisi data akun atau trade yang valid.");
+                    return;
+                }
+
+                for (const acc of accounts) {
+                    if (acc && acc.id) {
+                        const ok = await window.saveAccountToCloud(acc);
+                        if (!ok) return;
+                    }
+                }
+                for (const tr of trades) {
+                    if (tr && tr.id) {
+                        const ok = await window.saveTradeToCloud(tr);
+                        if (!ok) return;
+                    }
+                }
+
+                window.showNotice(`Backup berhasil di-import (${accounts.length} akun, ${trades.length} trade).`);
+            } catch (err) {
+                console.error("Import error:", err);
+                window.showNotice("Gagal membaca file JSON: " + (err.message || err));
+            } finally {
+                event.target.value = '';
+            }
         };
     </script>
 
@@ -1338,10 +1441,9 @@
         let logViewMode = 'table';
         let isSignUpMode = false;
 
-        // Recap State & Animation Variables
-        let recapPeriod = 'month'; // 'week' | 'month' | 'year'
-        let recapUnit = 'R';       // 'R' | '$'
-        let recapTheme = 'dark';   // 'dark' | 'light'
+        let recapPeriod = 'month';
+        let recapUnit = 'R';
+        let recapTheme = 'dark';
         let recapRefDate = new Date();
         let lastRecapHeroNumeric = 0;
         let lastRecapStat2Numeric = 0;
@@ -1774,7 +1876,7 @@
                         </div>
 
                         <div class="flex items-center gap-3">
-                            <button class="delete-acc-btn text-gray-500 hover:text-red-400 p-2 rounded-xl transition" onclick="confirmDeleteAccount('${acc.id}', '${acc.name}')" title="Delete Account">
+                            <button class="delete-acc-btn text-gray-500 hover:text-red-400 p-2 rounded-xl transition" onclick="event.stopPropagation(); confirmDeleteAccount('${acc.id}', '${acc.name}')" title="Delete Account">
                                 <i class="fa-solid fa-xmark text-lg"></i>
                             </button>
                         </div>
@@ -1882,7 +1984,9 @@
                 created: Date.now()
             };
 
-            await window.saveAccountToCloud(newAcc);
+            const saved = await window.saveAccountToCloud(newAcc);
+            if (!saved) return;
+
             window.appData.selectedAccountId = newAcc.id;
 
             document.getElementById('newAccountName').value = '';
@@ -1890,16 +1994,17 @@
             switchView('workspace');
         }
 
-        function confirmDeleteAccount(accId, name) {
+        async function confirmDeleteAccount(accId, name) {
             if (window.appData.accounts.length <= 1) {
                 showNotice("You must keep at least one account.");
                 return;
             }
 
-            if (confirm(`Hapus akun '${name}'? Data trade pada akun ini juga akan terhapus.`)) {
-                window.deleteAccountFromCloud(accId);
-                if (window.appData.selectedAccountId === accId) {
-                    window.appData.selectedAccountId = window.appData.accounts[0].id;
+            if (confirm(`Hapus akun '${name}'?`)) {
+                const deleted = await window.deleteAccountFromCloud(accId);
+                if (deleted && window.appData.selectedAccountId === accId) {
+                    const remaining = window.appData.accounts.filter(a => a.id !== accId);
+                    window.appData.selectedAccountId = remaining[0]?.id || null;
                 }
             }
         }
@@ -2754,7 +2859,8 @@
                 screenshot: screenshot
             };
 
-            await window.saveTradeToCloud(tradeObj);
+            const saved = await window.saveTradeToCloud(tradeObj);
+            if (!saved) return;
             toggleTradeForm(false);
         }
 
@@ -3267,9 +3373,6 @@
             });
         }
 
-        // ==========================================
-        // RECAP TAB LOGIC + SMOOTH ANIMATIONS
-        // ==========================================
         function animateRecapValue(elementId, fromVal, toVal, unit, curr, duration = 480, isHero = false) {
             const el = document.getElementById(elementId);
             if (!el) return;
@@ -3436,7 +3539,6 @@
             return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
         }
 
-        // Menghitung minggu dalam satu bulan berdasarkan Senin - Minggu (W1 s/d W6)
         function getCalendarWeeksOfMonth(year, month) {
             const daysInMonth = new Date(year, month + 1, 0).getDate();
             const weeks = [];
@@ -3445,7 +3547,7 @@
 
             while (currentStart <= daysInMonth) {
                 const startDate = new Date(year, month, currentStart);
-                const dayOfWeek = startDate.getDay(); // 0 = Minggu, 1 = Senin, ..., 6 = Sabtu
+                const dayOfWeek = startDate.getDay();
                 const daysUntilSunday = dayOfWeek === 0 ? 0 : 7 - dayOfWeek;
                 let currentEnd = currentStart + daysUntilSunday;
                 if (currentEnd > daysInMonth) currentEnd = daysInMonth;
@@ -3501,7 +3603,6 @@
                 stat2Label = 'avg per day';
                 stat3Label = 'best day';
 
-                // Monday - Friday dengan tanggal di bawah hari (contoh: Mon / Nov 9)
                 const dayLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
                 for (let i = 0; i < 5; i++) {
                     const currDay = new Date(monday);
@@ -3537,7 +3638,6 @@
                     return parseInt(parts[0]) === year && (parseInt(parts[1]) - 1) === month;
                 });
 
-                // Perhitungan W1 - W6 berdasarkan Senin - Minggu bulan tersebut
                 const weekBuckets = getCalendarWeeksOfMonth(year, month);
 
                 weekBuckets.forEach(w => {
@@ -3581,7 +3681,6 @@
                 }
             }
 
-            // Update Header & Labels
             document.getElementById('recapNavLabel').innerText = navLabel;
             document.getElementById('recapCardDateRange').innerText = cardDateRange;
             document.getElementById('recapReportTypeTitle').innerText = reportTitle;
@@ -3590,7 +3689,6 @@
             document.getElementById('recapStat2Label').innerText = stat2Label;
             document.getElementById('recapStat3Label').innerText = stat3Label;
 
-            // Hero Metric Calculation & Smooth Rolling Animation
             const totalMetric = filteredTrades.reduce((acc, t) => acc + getTradeMetricValue(t, recapUnit), 0);
             const heroEl = document.getElementById('recapHeroValue');
             if (totalMetric < 0) {
@@ -3606,7 +3704,6 @@
             }
             lastRecapHeroNumeric = totalMetric;
 
-            // Mini Boxes Calculation & Animation
             const activeBuckets = breakdownItems.filter(b => b.hasTrades);
             const greenBucketsCount = activeBuckets.filter(b => b.value > 0).length;
             const totalActiveBuckets = activeBuckets.length;
@@ -3624,7 +3721,6 @@
             lastRecapStat2Numeric = avgBucketVal;
             lastRecapStat3Numeric = bestBucketVal;
 
-            // Render Horizontal Bars with Smooth Width & Value Animation
             const barsListEl = document.getElementById('recapBarsList');
             barsListEl.innerHTML = '';
 
@@ -3659,7 +3755,6 @@
                             : 'opacity-70 font-semibold';
                 }
 
-                // Tampilan label hari + tanggal di bawahnya (Week) atau W1..W6 + tanggal di bawahnya (Month)
                 let labelHtml = '';
                 if (recapPeriod === 'week' || recapPeriod === 'month') {
                     labelHtml = `
@@ -3682,7 +3777,6 @@
                 `;
                 barsListEl.appendChild(row);
 
-                // Trigger smooth bar width & number animation
                 if (shouldAnimate && item.hasTrades) {
                     const prevVal = lastRecapBarValues[idx] !== undefined ? lastRecapBarValues[idx] : 0;
                     animateRecapValue(valElemId, prevVal, item.value, recapUnit, curr, 420, false);
@@ -3701,10 +3795,8 @@
                 });
             }
 
-            // Render Trajectory SVG with Line-Draw Animation
             renderRecapTrajectorySvg(filteredTrades, recapUnit, shouldAnimate);
 
-            // Footer Stats (Account Name & WR)
             const totalTradesCount = filteredTrades.length;
             const winsCount = filteredTrades.filter(t => Number(t.netPnL) > 0).length;
             const wrPct = totalTradesCount > 0 ? Math.round((winsCount / totalTradesCount) * 100) : 0;
@@ -3847,4 +3939,4 @@
         window.toggleAuthMode = toggleAuthMode;
     </script>
 </body>
-                            </html>
+</html>
